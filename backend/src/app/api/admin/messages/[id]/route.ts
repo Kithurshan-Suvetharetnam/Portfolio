@@ -32,8 +32,9 @@ export async function PATCH(
     );
     return NextResponse.json({ ok: true });
   } catch (error) {
+    console.error('Update message failed:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to update message.' },
+      { error: 'Failed to update message.' },
       { status: 500 }
     );
   }
@@ -51,8 +52,9 @@ export async function DELETE(
     await query('DELETE FROM contact_messages WHERE id = $1', [Number(id)]);
     return NextResponse.json({ ok: true });
   } catch (error) {
+    console.error('Delete message failed:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to delete message.' },
+      { error: 'Failed to delete message.' },
       { status: 500 }
     );
   }

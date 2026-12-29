@@ -321,6 +321,13 @@ ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS about_heading VARCHAR(250) NO
 ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS about_subheading VARCHAR(250) NOT NULL DEFAULT '';
 ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS contact_heading VARCHAR(200) NOT NULL DEFAULT 'Get in Touch';
 ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS contact_subheading TEXT NOT NULL DEFAULT '';
+
+CREATE TABLE IF NOT EXISTS rate_limits (
+  key TEXT PRIMARY KEY,
+  count INTEGER NOT NULL DEFAULT 1,
+  reset_at TIMESTAMPTZ NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_rate_limits_reset_at ON rate_limits (reset_at);
 `;
 
 async function migrateLegacyAboutJson(): Promise<void> {

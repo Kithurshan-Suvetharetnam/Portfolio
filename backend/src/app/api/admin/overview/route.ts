@@ -18,8 +18,9 @@ export async function GET() {
       messages,
     });
   } catch (error) {
+    console.error('Admin overview failed:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to load admin overview.' },
+      { error: 'Failed to load admin overview.' },
       { status: 500 }
     );
   }

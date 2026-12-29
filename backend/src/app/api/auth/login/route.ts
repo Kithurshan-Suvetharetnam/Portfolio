@@ -1,10 +1,27 @@
 import { NextResponse } from 'next/server';
 import { ensureAdminFromEnv, query } from '@/lib/db';
 import { verifyPassword } from '@/lib/password';
+import { checkRateLimit } from '@/lib/rate-limit';
 import { SESSION_COOKIE_NAME, signAdminSession } from '@/lib/session';
+
+const LOGIN_RATE_LIMIT_MAX = 10;
+const LOGIN_RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 
 export async function POST(request: Request) {
   try {
+    const rate = await checkRateLimit(
+      request,
+      'login',
+      LOGIN_RATE_LIMIT_MAX,
+      LOGIN_RATE_LIMIT_WINDOW_MS
+    );
+    if (rate.limited) {
+      return NextResponse.json(
+        { error: 'Too many login attempts. Please try again later.' },
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfterSeconds) } }
+      );
+    }
+
     await ensureAdminFromEnv();
 
     const body = (await request.json()) as { email?: string; password?: string };
@@ -61,13 +78,9 @@ export async function POST(request: Request) {
 
     return response;
   } catch (error) {
+    console.error('Login error:', error);
     return NextResponse.json(
-      {
-        error:
-          error instanceof Error
-            ? `Authentication error: ${error.message}`
-            : 'Authentication failed.',
-      },
+      { error: 'Authentication failed.' },
       { status: 500 }
     );
   }

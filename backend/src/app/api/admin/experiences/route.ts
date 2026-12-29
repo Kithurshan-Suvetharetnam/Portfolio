@@ -47,8 +47,9 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ id: Number(res.rows[0]?.id) }, { status: 201 });
   } catch (error) {
+    console.error('Create experience failed:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to create experience.' },
+      { error: 'Failed to create experience.' },
       { status: 500 }
     );
   }

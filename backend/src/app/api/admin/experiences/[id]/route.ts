@@ -60,8 +60,9 @@ export async function PUT(
 
     return NextResponse.json({ ok: true });
   } catch (error) {
+    console.error('Update experience failed:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to update experience.' },
+      { error: 'Failed to update experience.' },
       { status: 500 }
     );
   }
@@ -79,8 +80,9 @@ export async function DELETE(
     await query('DELETE FROM experiences WHERE id = $1', [Number(id)]);
     return NextResponse.json({ ok: true });
   } catch (error) {
+    console.error('Delete experience failed:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to delete experience.' },
+      { error: 'Failed to delete experience.' },
       { status: 500 }
     );
   }

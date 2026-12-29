@@ -116,8 +116,9 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ id: projectId, slug }, { status: 201 });
   } catch (error) {
+    console.error('Create project failed:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to create project.' },
+      { error: 'Failed to create project.' },
       { status: 500 }
     );
   }

@@ -128,8 +128,9 @@ export async function PUT(
 
     return NextResponse.json({ ok: true });
   } catch (error) {
+    console.error('Update project failed:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to update project.' },
+      { error: 'Failed to update project.' },
       { status: 500 }
     );
   }
@@ -147,8 +148,9 @@ export async function DELETE(
     await query('DELETE FROM projects WHERE id = $1', [Number(id)]);
     return NextResponse.json({ ok: true });
   } catch (error) {
+    console.error('Delete project failed:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to delete project.' },
+      { error: 'Failed to delete project.' },
       { status: 500 }
     );
   }

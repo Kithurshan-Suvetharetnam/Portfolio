@@ -91,8 +91,9 @@ export async function PUT(
 
     return NextResponse.json({ ok: true });
   } catch (error) {
+    console.error('Update skill failed:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to update skill.' },
+      { error: 'Failed to update skill.' },
       { status: 500 }
     );
   }
@@ -110,8 +111,9 @@ export async function DELETE(
     await query('DELETE FROM skills WHERE id = $1', [Number(id)]);
     return NextResponse.json({ ok: true });
   } catch (error) {
+    console.error('Delete skill failed:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to delete skill.' },
+      { error: 'Failed to delete skill.' },
       { status: 500 }
     );
   }

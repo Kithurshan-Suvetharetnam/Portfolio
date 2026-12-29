@@ -10,8 +10,9 @@ export async function GET() {
       },
     });
   } catch (error) {
+    console.error('Portfolio load failed:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to load portfolio' },
+      { error: 'Failed to load portfolio' },
       { status: 500 }
     );
   }

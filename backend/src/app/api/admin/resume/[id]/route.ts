@@ -26,8 +26,9 @@ export async function PATCH(
     return NextResponse.json({ ok: true });
   } catch (error) {
     await client.query('ROLLBACK');
+    console.error('Activate resume failed:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to activate resume.' },
+      { error: 'Failed to activate resume.' },
       { status: 500 }
     );
   } finally {
@@ -78,8 +79,9 @@ export async function DELETE(
     return NextResponse.json({ ok: true });
   } catch (error) {
     await client.query('ROLLBACK');
+    console.error('Delete resume failed:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to delete resume.' },
+      { error: 'Failed to delete resume.' },
       { status: 500 }
     );
   } finally {

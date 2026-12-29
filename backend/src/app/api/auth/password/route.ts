@@ -76,8 +76,9 @@ export async function POST(request: Request) {
 
     return response;
   } catch (error) {
+    console.error('Password update failed:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to update account.' },
+      { error: 'Failed to update account.' },
       { status: 500 }
     );
   }

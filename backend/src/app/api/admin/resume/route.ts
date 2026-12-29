@@ -142,8 +142,9 @@ export async function POST(request: Request) {
         console.error('Failed to clean up uploaded resume blob after error:', err);
       });
     }
+    console.error('Resume upload failed:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to upload resume.' },
+      { error: 'Failed to upload resume.' },
       { status: 500 }
     );
   } finally {

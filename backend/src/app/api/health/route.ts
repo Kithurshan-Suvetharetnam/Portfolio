@@ -6,8 +6,9 @@ export async function GET() {
     const res = await query<{ now: string }>('SELECT NOW()::text AS now');
     return NextResponse.json({ ok: true, database: 'postgresql', time: res.rows[0]?.now });
   } catch (error) {
+    console.error('Health check failed:', error);
     return NextResponse.json(
-      { ok: false, error: error instanceof Error ? error.message : 'Database unreachable' },
+      { ok: false, error: 'Database unreachable' },
       { status: 500 }
     );
   }

@@ -56,8 +56,9 @@ export async function PUT(
 
     return NextResponse.json({ ok: true });
   } catch (error) {
+    console.error('Update social link failed:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to update link.' },
+      { error: 'Failed to update link.' },
       { status: 500 }
     );
   }
@@ -80,8 +81,9 @@ export async function DELETE(
     await query('DELETE FROM social_links WHERE id = $1', [numId]);
     return NextResponse.json({ ok: true });
   } catch (error) {
+    console.error('Delete social link failed:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to delete link.' },
+      { error: 'Failed to delete link.' },
       { status: 500 }
     );
   }

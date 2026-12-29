@@ -74,8 +74,9 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true, id: Number(res.rows[0]?.id) }, { status: 201 });
   } catch (error) {
+    console.error('Create social link failed:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to save link.' },
+      { error: 'Failed to save link.' },
       { status: 500 }
     );
   }

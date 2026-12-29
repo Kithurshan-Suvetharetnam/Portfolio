@@ -8,6 +8,7 @@ export async function POST() {
     value: '',
     httpOnly: true,
     sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
     path: '/',
     maxAge: 0,
   });

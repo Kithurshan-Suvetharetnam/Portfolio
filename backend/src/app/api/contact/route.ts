@@ -1,25 +1,10 @@
 import { NextResponse } from 'next/server';
 import { query } from '@/lib/db';
+import { checkRateLimit } from '@/lib/rate-limit';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MAX = 5;
-
-const ipSubmissions = new Map<string, number[]>();
-
-function isRateLimited(ip: string): boolean {
-  const now = Date.now();
-  const recent = (ipSubmissions.get(ip) ?? []).filter(
-    (ts) => now - ts < RATE_LIMIT_WINDOW_MS
-  );
-  if (recent.length >= RATE_LIMIT_MAX) {
-    ipSubmissions.set(ip, recent);
-    return true;
-  }
-  recent.push(now);
-  ipSubmissions.set(ip, recent);
-  return false;
-}
 
 async function sendNotificationEmail(payload: {
   name: string;
@@ -38,7 +23,7 @@ async function sendNotificationEmail(payload: {
   }
 
   try {
-    await fetch('https://api.resend.com/emails', {
+    const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${resendKey}`,
@@ -52,6 +37,10 @@ async function sendNotificationEmail(payload: {
         text: `New message from ${payload.name} (${payload.email}):\n\n${payload.message}`,
       }),
     });
+    if (!res.ok) {
+      const errBody = await res.text().catch(() => '');
+      console.error(`Contact email notification failed (${res.status}):`, errBody);
+    }
   } catch (err) {
     console.error('Contact email notification failed:', err);
   }
@@ -59,13 +48,16 @@ async function sendNotificationEmail(payload: {
 
 export async function POST(request: Request) {
   try {
-    const forwardedFor = request.headers.get('x-forwarded-for') ?? '';
-    const clientIp = forwardedFor.split(',')[0]?.trim() || 'unknown';
-
-    if (isRateLimited(clientIp)) {
+    const rate = await checkRateLimit(
+      request,
+      'contact',
+      RATE_LIMIT_MAX,
+      RATE_LIMIT_WINDOW_MS
+    );
+    if (rate.limited) {
       return NextResponse.json(
         { error: 'Too many messages sent recently. Please try again in a few minutes.' },
-        { status: 429 }
+        { status: 429, headers: { 'Retry-After': String(rate.retryAfterSeconds) } }
       );
     }
 
@@ -126,8 +118,9 @@ export async function POST(request: Request) {
       { status: 201 }
     );
   } catch (error) {
+    console.error('Contact submission error:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to send message.' },
+      { error: 'Failed to send message.' },
       { status: 500 }
     );
   }

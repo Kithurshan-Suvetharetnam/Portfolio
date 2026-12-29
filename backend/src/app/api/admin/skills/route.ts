@@ -79,8 +79,9 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ id: Number(res.rows[0]?.id), slug }, { status: 201 });
   } catch (error) {
+    console.error('Create skill failed:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to create skill.' },
+      { error: 'Failed to create skill.' },
       { status: 500 }
     );
   }

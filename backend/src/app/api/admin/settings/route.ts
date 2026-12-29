@@ -167,8 +167,9 @@ export async function PUT(request: Request) {
     return NextResponse.json({ ok: true });
   } catch (error) {
     await client.query('ROLLBACK');
+    console.error('Admin settings save failed:', error);
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to save settings.' },
+      { error: 'Failed to save settings.' },
       { status: 500 }
     );
   } finally {
