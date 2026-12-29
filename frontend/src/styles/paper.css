@@ -1,0 +1,82 @@
+/* Paper Grain & Medium Surfaces */
+
+.paper-surface {
+  position: relative;
+  background-color: var(--bg-paper);
+  color: var(--text-primary);
+  transition: background-color 0.45s var(--ease-pencil), color 0.45s var(--ease-pencil);
+}
+
+/* Global SVG feTurbulence paper grain overlay (6-8% opacity) */
+.paper-grain-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+  transform: translateZ(0);
+  contain: strict;
+}
+
+/* Graphite page: faint 1 cm grid in light pencil gray */
+.medium-graphite-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size:
+    calc(var(--grid-cm) * 5) calc(var(--grid-cm) * 5),
+    calc(var(--grid-cm) * 5) calc(var(--grid-cm) * 5),
+    var(--grid-cm) var(--grid-cm),
+    var(--grid-cm) var(--grid-cm);
+}
+
+/* Graphite ruled notebook helper (ready for Week 2 About spread) */
+.medium-graphite-ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--grid-cm) - 1px),
+    var(--grid-line-major) calc(var(--grid-cm) - 1px),
+    var(--grid-line-major) var(--grid-cm)
+  );
+}
+
+/* Painted page: soft blotted edges & paper-fiber undertone (ready for Week 3) */
+.medium-painted {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(31, 79, 216, 0.08), transparent 44%),
+    radial-gradient(circle at 86% 78%, rgba(255, 183, 3, 0.09), transparent 42%),
+    radial-gradient(circle at 55% 45%, rgba(255, 111, 97, 0.05), transparent 55%);
+}
+
+/* Colored pencil page: fine crosshatch background (ready for Week 4) */
+.medium-crosshatch {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      var(--grid-line) 0,
+      var(--grid-line) 1px,
+      transparent 1px,
+      transparent 11px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      var(--grid-line) 0,
+      var(--grid-line) 1px,
+      transparent 1px,
+      transparent 11px
+    );
+}
+
+/* Subtle aged sepia watercolor/tea edge wash like Image 1 */
+.paper-edge-wash {
+  background:
+    radial-gradient(ellipse at 95% 22%, var(--stain-sepia) 0%, transparent 32%),
+    radial-gradient(ellipse at 88% 92%, var(--stain-sepia) 0%, transparent 28%),
+    radial-gradient(ellipse at 5% 84%, var(--stain-sepia) 0%, transparent 22%);
+}

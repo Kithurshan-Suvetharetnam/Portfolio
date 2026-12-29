@@ -1,0 +1,39 @@
+.sketch-footer {
+  position: relative;
+  background-color: var(--bg-paper-elevated);
+  color: var(--text-primary);
+  padding: 1.5rem var(--page-gutter);
+  border-top: 1.5px dashed var(--line-soft);
+}
+
+.sketch-footer__bottom {
+  max-width: var(--max-page-width);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.sketch-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.sketch-footer__links a {
+  color: var(--text-primary);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--line-soft);
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.sketch-footer__links a:hover {
+  color: var(--accent-red-pencil);
+  border-color: var(--accent-red-pencil);
+}

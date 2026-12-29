@@ -1,0 +1,76 @@
+:root {
+  /* Core Palette Tokens */
+  --palette-paper: #f4efe6;
+  --palette-graphite: #2b2b2b;
+  --palette-sepia: #b08d57;
+  --palette-cobalt: #1f4fd8;
+  --palette-saffron: #ffb703;
+  --palette-coral: #ff6f61;
+  --palette-teal: #1b998b;
+  --palette-plum: #6a2c70;
+  --palette-night-paper: #14161c;
+  --palette-red-pencil: #c0392b;
+
+  /* Typography */
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-hand: 'Caveat', cursive;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout & Spacing */
+  --grid-cm: 38px;
+  --page-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --max-page-width: 1280px;
+
+  /* Motion */
+  --ease-pencil: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='day'] {
+  --bg-paper: var(--palette-paper);
+  --bg-paper-elevated: #faf6ee;
+  --bg-paper-edge: #e8e0d1;
+  --text-primary: var(--palette-graphite);
+  --text-muted: #59544c;
+  --line-graphite: var(--palette-graphite);
+  --line-soft: rgba(43, 43, 43, 0.32);
+  --grid-line: rgba(43, 43, 43, 0.08);
+  --grid-line-major: rgba(43, 43, 43, 0.16);
+  --construction-line: rgba(176, 141, 87, 0.55);
+  --stain-sepia: rgba(176, 141, 87, 0.14);
+  --accent-sepia: #7c5c2b;
+  --accent-sepia-raw: var(--palette-sepia);
+  --accent-cobalt: var(--palette-cobalt);
+  --accent-saffron: #8f5f00;
+  --accent-coral: #c2382c;
+  --accent-teal: #12786c;
+  --accent-plum: var(--palette-plum);
+  --accent-red-pencil: var(--palette-red-pencil);
+  --shadow-paper: 0 18px 45px rgba(43, 43, 43, 0.08);
+  --grain-opacity: 0.07;
+  --grain-blend: multiply;
+}
+
+[data-theme='night'] {
+  --bg-paper: var(--palette-night-paper);
+  --bg-paper-elevated: #1c202a;
+  --bg-paper-edge: #0d0f14;
+  --text-primary: #e6e9f0;
+  --text-muted: #a4abbc;
+  --line-graphite: #cdd3e0;
+  --line-soft: rgba(205, 211, 224, 0.35);
+  --grid-line: rgba(205, 211, 224, 0.065);
+  --grid-line-major: rgba(205, 211, 224, 0.14);
+  --construction-line: rgba(207, 169, 110, 0.42);
+  --stain-sepia: rgba(176, 141, 87, 0.09);
+  --accent-sepia: #d3ad72;
+  --accent-sepia-raw: #c59f63;
+  --accent-cobalt: #5c85ff;
+  --accent-saffron: #ffca3a;
+  --accent-coral: #ff8578;
+  --accent-teal: #34c7b6;
+  --accent-plum: #b56ec0;
+  --accent-red-pencil: #e26356;
+  --shadow-paper: 0 22px 50px rgba(0, 0, 0, 0.45);
+  --grain-opacity: 0.075;
+  --grain-blend: screen;
+}

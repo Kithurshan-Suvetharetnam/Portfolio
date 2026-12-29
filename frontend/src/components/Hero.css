@@ -1,0 +1,321 @@
+.hero-stage {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(5.5rem, 11vh, 7.5rem) var(--page-gutter) clamp(3rem, 6vh, 4.5rem);
+  overflow: hidden;
+}
+
+.hero__grid-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.hero__wash-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero__container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: clamp(2.25rem, 5vw, 4rem);
+}
+
+@media (min-width: 900px) {
+  .hero__container {
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+    justify-items: stretch;
+  }
+}
+
+.hero__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  order: 2;
+  width: 100%;
+  max-width: 600px;
+}
+
+@media (min-width: 900px) {
+  .hero__intro {
+    order: 1;
+    max-width: none;
+  }
+}
+
+.hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hero__kicker-dash {
+  width: 24px;
+  height: 1.5px;
+  background: var(--accent-red-pencil);
+}
+
+.hero__title {
+  font-size: clamp(2.15rem, 4.1vw, 3.45rem);
+  line-height: 1.06;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.hero__word {
+  display: inline-block;
+  white-space: nowrap;
+  margin-right: 0.24em;
+}
+
+.hero__char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.hero__role {
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 1.55vw, 1.2rem);
+  font-weight: 500;
+  color: var(--accent-red-pencil);
+  line-height: 1.35;
+}
+
+.hero__nowrap {
+  white-space: nowrap;
+}
+
+.hero__tagline {
+  max-width: 56ch;
+  font-size: 1rem;
+  color: var(--text-primary);
+  line-height: 1.65;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.hero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.72rem 1.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.hero__btn--primary {
+  background: var(--accent-red-pencil);
+  color: #ffffff;
+  border: 1.5px solid var(--accent-red-pencil);
+  box-shadow: 3px 3px 0 var(--line-graphite);
+}
+
+.hero__btn--primary:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--line-graphite);
+}
+
+.hero__btn--secondary {
+  background: var(--bg-paper-elevated);
+  color: var(--text-primary);
+  border: 1.5px solid var(--line-graphite);
+  box-shadow: 3px 3px 0 var(--line-soft);
+}
+
+.hero__btn--secondary:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--line-graphite);
+}
+
+.hero__social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 0.25rem;
+}
+
+.hero__social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--line-soft);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero__social-link:hover {
+  color: var(--accent-red-pencil);
+  border-color: var(--accent-red-pencil);
+}
+
+/* Portrait Column */
+.hero__figure-col {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (min-width: 900px) {
+  .hero__figure-col {
+    order: 2;
+  }
+}
+
+.hero__figure-frame {
+  position: relative;
+  width: min(300px, 76vw);
+  aspect-ratio: 340 / 440;
+  padding: 0.65rem;
+  border: 1.5px solid var(--line-graphite);
+  background: var(--bg-paper-elevated);
+  box-shadow: var(--shadow-paper);
+  outline: none;
+}
+
+.hero__portrait-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  --morph-t: 0;
+}
+
+.hero__portrait-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero__portrait-img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.hero__portrait-backing {
+  opacity: 0.92;
+}
+
+.hero__portrait-sanguine {
+  opacity: calc(1 - var(--morph-t));
+}
+
+.hero__portrait-mask {
+  background-color: var(--line-graphite);
+  mask-size: cover;
+  mask-position: center top;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: cover;
+  -webkit-mask-position: center top;
+  -webkit-mask-repeat: no-repeat;
+  opacity: var(--morph-t);
+}
+
+.hero__figure-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero__construction-line {
+  stroke: var(--construction-line);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  fill: none;
+}
+
+.hero__sketch-outline {
+  fill: none;
+  stroke: var(--line-graphite);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hero__figure-caption {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  text-align: center;
+  max-width: 30ch;
+}
+
+/* Scroll Cue */
+.hero__scroll-cue {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  transition: color 0.2s ease;
+}
+
+.hero__scroll-cue:hover {
+  color: var(--accent-red-pencil);
+}
+
+.hero__scroll-arrow {
+  width: 18px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+@media (max-width: 899px) {
+  .hero__scroll-cue {
+    display: none;
+  }
+}

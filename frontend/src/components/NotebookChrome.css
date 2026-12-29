@@ -1,0 +1,207 @@
+.notebook-chrome {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  padding: 0.75rem var(--page-gutter);
+  background: color-mix(in srgb, var(--bg-paper) 90%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px dashed var(--line-soft);
+}
+
+.notebook-chrome__bar {
+  max-width: var(--max-page-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.notebook-chrome__group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.notebook-chrome__stamp {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.85rem;
+  background: var(--bg-paper-elevated);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.notebook-chrome__stamp-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.notebook-chrome__nav {
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border: 1px dashed var(--line-soft);
+  border-radius: 999px;
+  background: var(--bg-paper-elevated);
+}
+
+@media (min-width: 820px) {
+  .notebook-chrome__nav {
+    display: inline-flex;
+  }
+}
+
+.notebook-chrome__nav-link {
+  padding: 0.32rem 0.8rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  color: var(--text-muted);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.notebook-chrome__nav-link:hover {
+  color: var(--text-primary);
+}
+
+.notebook-chrome__nav-link[aria-current='location'] {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--accent-red-pencil) 14%, transparent);
+  font-weight: 500;
+}
+
+.notebook-chrome__menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.75rem;
+  border: 1.4px solid var(--line-graphite);
+  border-radius: 6px;
+  background: var(--bg-paper-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+@media (min-width: 820px) {
+  .notebook-chrome__menu-btn {
+    display: none;
+  }
+}
+
+.notebook-chrome__mobile-nav {
+  max-width: var(--max-page-width);
+  margin: 0.65rem auto 0;
+  padding: 0.65rem;
+  border: 1.4px solid var(--line-graphite);
+  background: var(--bg-paper-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  box-shadow: var(--shadow-paper);
+}
+
+@media (min-width: 820px) {
+  .notebook-chrome__mobile-nav {
+    display: none;
+  }
+}
+
+.notebook-chrome__mobile-link {
+  padding: 0.6rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.notebook-chrome__mobile-link[aria-current='location'] {
+  background: color-mix(in srgb, var(--accent-red-pencil) 14%, transparent);
+  color: var(--accent-red-pencil);
+  font-weight: 500;
+}
+
+/* Sliding Pencil Eraser Day/Night Toggle */
+.eraser-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.6rem 0.25rem 0.3rem;
+  background: var(--bg-paper-elevated);
+  border: 1.4px solid var(--line-graphite);
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 2px 2px 0 var(--line-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.eraser-toggle:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--line-soft);
+}
+
+.eraser-toggle__track {
+  position: relative;
+  width: 38px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1px dashed var(--line-soft);
+  background: var(--bg-paper);
+  display: flex;
+  align-items: center;
+  padding: 2px;
+}
+
+.eraser-toggle__eraser {
+  display: flex;
+  width: 16px;
+  height: 14px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--line-graphite);
+  transform: translateX(0);
+  transition: transform 0.35s var(--ease-pencil);
+}
+
+.eraser-toggle[data-theme='night'] .eraser-toggle__eraser {
+  transform: translateX(16px);
+}
+
+.eraser-toggle__rubber {
+  width: 65%;
+  height: 100%;
+  background: var(--accent-red-pencil);
+}
+
+.eraser-toggle__ferrule {
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(180deg, #d7dde5, #9aa4b2);
+}
+
+.eraser-toggle__label {
+  min-width: 3.1ch;
+  text-align: left;
+}

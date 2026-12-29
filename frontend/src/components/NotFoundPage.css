@@ -1,0 +1,106 @@
+.not-found-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(5rem, 10vh, 7rem) var(--page-gutter) 4rem;
+  text-align: center;
+}
+
+.not-found-card {
+  position: relative;
+  width: min(560px, 100%);
+  padding: clamp(2rem, 5vw, 3.25rem);
+  border: 1.5px dashed var(--line-graphite);
+  background: color-mix(in srgb, var(--bg-paper-elevated) 90%, transparent);
+  box-shadow: var(--shadow-paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.not-found-code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-coral);
+}
+
+.not-found-illustration-wrap {
+  width: min(340px, 78vw);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.not-found-illustration {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+[data-theme='day'] .not-found-illustration {
+  filter: drop-shadow(0 1px 0 rgba(43, 43, 43, 0.25));
+}
+
+.not-found-title {
+  font-size: clamp(1.85rem, 4vw, 2.65rem);
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.not-found-sub {
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  max-width: 34ch;
+}
+
+.not-found-btn {
+  position: relative;
+  margin-top: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.72rem 1.5rem;
+  border: 1.5px solid var(--accent-coral);
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.not-found-btn__fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.not-found-btn__path {
+  fill: none;
+  stroke: var(--accent-coral);
+  stroke-width: 18;
+  stroke-linecap: round;
+  stroke-opacity: 0.25;
+  stroke-dasharray: 640;
+  stroke-dashoffset: 640;
+  transition: stroke-dashoffset 0.48s var(--ease-pencil);
+}
+
+.not-found-btn:hover .not-found-btn__path,
+.not-found-btn:focus-visible .not-found-btn__path {
+  stroke-dashoffset: 0;
+}

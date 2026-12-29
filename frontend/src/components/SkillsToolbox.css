@@ -1,0 +1,123 @@
+.skills-section {
+  position: relative;
+  padding: clamp(4rem, 8vh, 6rem) var(--page-gutter);
+  border-top: 1px dashed var(--line-soft);
+  background-color: var(--bg-paper);
+}
+
+.skills-inner {
+  max-width: var(--max-page-width);
+  margin: 0 auto;
+}
+
+.skills-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 2.25rem;
+}
+
+.skills-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-red-pencil);
+}
+
+.skills-title {
+  margin-top: 0.35rem;
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  line-height: 1.12;
+  color: var(--text-primary);
+}
+
+.skills-subtitle {
+  max-width: 44ch;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.skills-groups {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 780px) {
+  .skills-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.skill-group-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: 1.5rem;
+  background: var(--bg-paper-elevated);
+  border: 1.5px solid var(--line-graphite);
+  box-shadow: var(--shadow-paper);
+}
+
+.skill-group-card__head {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed var(--line-soft);
+}
+
+.skill-group-card__title {
+  font-size: 1.3rem;
+  color: var(--text-primary);
+}
+
+.skill-group-card__desc {
+  margin-top: 0.3rem;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.skill-group-card__items {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.skill-item {
+  padding: 0.9rem 1rem;
+  background: var(--bg-paper);
+  border: 1px solid var(--line-soft);
+}
+
+.skill-item__name {
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+
+.skill-item__detail {
+  margin-top: 0.3rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.skill-item__tags {
+  list-style: none;
+  margin: 0.65rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.skill-item__tag {
+  padding: 0.22rem 0.6rem;
+  border: 1px dashed var(--line-soft);
+  background: var(--bg-paper-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-primary);
+}
