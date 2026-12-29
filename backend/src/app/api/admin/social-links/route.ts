@@ -1,12 +1,11 @@
 import { NextResponse } from 'next/server';
 import { requireAdminApi } from '@/lib/auth-server';
-import { ensureSchema, query } from '@/lib/db';
+import { query } from '@/lib/db';
 
 export async function GET() {
   const auth = await requireAdminApi();
   if (auth.error) return auth.error;
 
-  await ensureSchema();
   const res = await query<{
     id: number;
     platform: string;
@@ -35,7 +34,6 @@ export async function POST(request: Request) {
   if (auth.error) return auth.error;
 
   try {
-    await ensureSchema();
     const body = (await request.json()) as {
       platform?: string;
       label?: string;

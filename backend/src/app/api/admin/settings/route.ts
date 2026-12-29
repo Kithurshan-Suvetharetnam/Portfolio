@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { requireAdminApi } from '@/lib/auth-server';
-import { ensureSchema, pool } from '@/lib/db';
+import { pool } from '@/lib/db';
 
 interface AboutParagraphInput {
   lead?: string;
@@ -23,7 +23,6 @@ export async function PUT(request: Request) {
 
   const client = await pool.connect();
   try {
-    await ensureSchema();
     const body = (await request.json()) as {
       name?: string;
       initials?: string;

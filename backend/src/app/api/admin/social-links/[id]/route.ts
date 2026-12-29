@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { requireAdminApi } from '@/lib/auth-server';
-import { ensureSchema, query } from '@/lib/db';
+import { query } from '@/lib/db';
 
 export async function PUT(
   request: Request,
@@ -10,7 +10,6 @@ export async function PUT(
   if (auth.error) return auth.error;
 
   try {
-    await ensureSchema();
     const { id } = await context.params;
     const numId = Number(id);
     if (!Number.isInteger(numId) || numId <= 0) {
@@ -72,7 +71,6 @@ export async function DELETE(
   if (auth.error) return auth.error;
 
   try {
-    await ensureSchema();
     const { id } = await context.params;
     const numId = Number(id);
     if (!Number.isInteger(numId) || numId <= 0) {

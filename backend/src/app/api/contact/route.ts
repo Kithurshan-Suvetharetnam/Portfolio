@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { ensureSchema, query } from '@/lib/db';
+import { query } from '@/lib/db';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
@@ -107,8 +107,6 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
-
-    await ensureSchema();
 
     const res = await query<{ id: number; created_at: Date }>(
       `INSERT INTO contact_messages (sender_name, sender_email, subject, message)

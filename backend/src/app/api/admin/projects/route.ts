@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { requireAdminApi } from '@/lib/auth-server';
-import { ensureSchema, query } from '@/lib/db';
+import { query } from '@/lib/db';
 
 async function syncProjectTechnologies(projectId: number, stack: string[]) {
   await query('DELETE FROM project_technologies WHERE project_id = $1', [projectId]);
@@ -29,7 +29,6 @@ export async function POST(request: Request) {
   if (auth.error) return auth.error;
 
   try {
-    await ensureSchema();
     const body = (await request.json()) as {
       slug?: string;
       number: string;

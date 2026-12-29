@@ -1,7 +1,7 @@
 import { del } from '@vercel/blob';
 import { NextResponse } from 'next/server';
 import { requireAdminApi } from '@/lib/auth-server';
-import { ensureSchema, pool } from '@/lib/db';
+import { pool } from '@/lib/db';
 
 export async function PATCH(
   _request: Request,
@@ -12,7 +12,6 @@ export async function PATCH(
 
   const client = await pool.connect();
   try {
-    await ensureSchema();
     const { id } = await context.params;
     const numId = Number(id);
     if (!Number.isInteger(numId) || numId <= 0) {
@@ -45,7 +44,6 @@ export async function DELETE(
 
   const client = await pool.connect();
   try {
-    await ensureSchema();
     const { id } = await context.params;
     const numId = Number(id);
     if (!Number.isInteger(numId) || numId <= 0) {

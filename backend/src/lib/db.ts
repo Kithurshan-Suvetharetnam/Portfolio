@@ -18,14 +18,12 @@ export const pool =
   globalForPg.pgPool ??
   new Pool({
     connectionString: getConnectionString(),
-    max: 10,
+    max: 5,
     idleTimeoutMillis: 30_000,
     connectionTimeoutMillis: 5_000,
   });
 
-if (process.env.NODE_ENV !== 'production') {
-  globalForPg.pgPool = pool;
-}
+globalForPg.pgPool = pool;
 
 export async function query<T extends QueryResultRow = QueryResultRow>(
   text: string,
@@ -398,7 +396,6 @@ export async function ensureSchema(): Promise<void> {
  * (`ADMIN_EMAIL`, `ADMIN_NAME`, `ADMIN_PASSWORD`) when the table is empty.
  */
 export async function ensureAdminFromEnv(): Promise<void> {
-  await ensureSchema();
   const existing = await query<{ count: string }>(
     'SELECT COUNT(*)::text AS count FROM admin_users'
   );

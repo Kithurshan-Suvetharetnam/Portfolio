@@ -2,7 +2,7 @@ import path from 'node:path';
 import { del, put } from '@vercel/blob';
 import { NextResponse } from 'next/server';
 import { requireAdminApi } from '@/lib/auth-server';
-import { ensureSchema, pool, query } from '@/lib/db';
+import { pool, query } from '@/lib/db';
 
 const MAX_FILE_SIZE = 4 * 1024 * 1024; // 4 MB
 
@@ -26,7 +26,6 @@ export async function GET() {
   const auth = await requireAdminApi();
   if (auth.error) return auth.error;
 
-  await ensureSchema();
   const res = await query<{
     id: number;
     title: string;
@@ -67,7 +66,6 @@ export async function POST(request: Request) {
   const client = await pool.connect();
   let uploadedBlobUrl: string | null = null;
   try {
-    await ensureSchema();
     const formData = await request.formData();
     const file = formData.get('file');
     const titleInput = formData.get('title');

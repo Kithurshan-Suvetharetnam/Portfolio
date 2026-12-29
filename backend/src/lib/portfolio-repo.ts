@@ -1,4 +1,4 @@
-import { ensureSchema, query } from './db';
+import { query } from './db';
 
 export interface SocialLinkRecord {
   id: number;
@@ -215,8 +215,6 @@ function formatPeriod(startDate: Date | null, endDate: Date | null, isCurrent: b
 }
 
 export async function getPortfolioSnapshot(includeDrafts = false) {
-  await ensureSchema();
-
   const [
     settingsRes,
     socialRes,
@@ -719,7 +717,6 @@ export async function getPortfolioSnapshot(includeDrafts = false) {
 }
 
 export async function getContactMessages(): Promise<ContactMessageRecord[]> {
-  await ensureSchema();
   const res = await query<{
     id: number;
     sender_name: string;
