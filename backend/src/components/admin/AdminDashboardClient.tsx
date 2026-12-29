@@ -337,7 +337,11 @@ export const AdminDashboardClient: React.FC<AdminDashboardClientProps> = ({
   const handleUploadResume = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!resumeFile) {
-      showToast(false, 'Please choose a PDF or Word resume file.');
+      showToast(false, 'Please choose a PDF or DOCX resume file.');
+      return;
+    }
+    if (resumeFile.size === 0 || resumeFile.size > 4 * 1024 * 1024) {
+      showToast(false, 'Resume file must be between 1 byte and 4 MB.');
       return;
     }
     setBusy(true);
@@ -1345,7 +1349,7 @@ export const AdminDashboardClient: React.FC<AdminDashboardClientProps> = ({
                 <div>
                   <h2 style={{ fontSize: '1.05rem', margin: 0 }}>Resume / CV Upload</h2>
                   <p className="admin-helper" style={{ marginTop: 4 }}>
-                    Upload your CV (PDF up to 10 MB). The active resume powers the &ldquo;Download CV&rdquo; button on your portfolio.
+                    Upload your CV (PDF or DOCX up to 4 MB). The active resume powers the &ldquo;Download CV&rdquo; button on your portfolio.
                   </p>
                 </div>
 
@@ -1374,10 +1378,10 @@ export const AdminDashboardClient: React.FC<AdminDashboardClientProps> = ({
                     />
                   </label>
                   <label className="admin-field">
-                    <span className="admin-label">Resume File (PDF)</span>
+                    <span className="admin-label">Resume File (PDF or DOCX)</span>
                     <input
                       type="file"
-                      accept=".pdf,application/pdf,.doc,.docx"
+                      accept=".pdf,application/pdf,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                       className="admin-input"
                       onChange={(e) => setResumeFile(e.target.files?.[0] ?? null)}
                     />

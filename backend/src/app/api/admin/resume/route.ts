@@ -1,15 +1,26 @@
-import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { del, put } from '@vercel/blob';
 import { NextResponse } from 'next/server';
 import { requireAdminApi } from '@/lib/auth-server';
 import { ensureSchema, pool, query } from '@/lib/db';
 
-const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10 MB
-const ALLOWED_MIME_TYPES = new Set([
-  'application/pdf',
-  'application/msword',
-  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-]);
+const MAX_FILE_SIZE = 4 * 1024 * 1024; // 4 MB
+
+const ALLOWED_RESUME_TYPES: Record<string, { ext: string; magic: number[] }> = {
+  'application/pdf': { ext: '.pdf', magic: [0x25, 0x50, 0x44, 0x46, 0x2d] }, // %PDF-
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document': {
+    ext: '.docx',
+    magic: [0x50, 0x4b, 0x03, 0x04], // PK\x03\x04 (ZIP)
+  },
+};
+
+function matchesResumeSignature(bytes: Buffer, mimeType: string, fileName: string): boolean {
+  const spec = ALLOWED_RESUME_TYPES[mimeType];
+  if (!spec) return false;
+  if (!fileName.toLowerCase().endsWith(spec.ext)) return false;
+  if (bytes.length < spec.magic.length) return false;
+  return spec.magic.every((byte, idx) => bytes[idx] === byte);
+}
 
 export async function GET() {
   const auth = await requireAdminApi();
@@ -54,6 +65,7 @@ export async function POST(request: Request) {
   if (auth.error) return auth.error;
 
   const client = await pool.connect();
+  let uploadedBlobUrl: string | null = null;
   try {
     await ensureSchema();
     const formData = await request.formData();
@@ -67,27 +79,28 @@ export async function POST(request: Request) {
 
     if (file.size === 0 || file.size > MAX_FILE_SIZE) {
       return NextResponse.json(
-        { error: 'Resume file must be between 1 byte and 10 MB.' },
+        { error: 'Resume file must be between 1 byte and 4 MB.' },
         { status: 400 }
       );
     }
 
-    const mimeType = file.type || 'application/pdf';
-    if (!ALLOWED_MIME_TYPES.has(mimeType) && !file.name.toLowerCase().endsWith('.pdf')) {
+    const mimeType = file.type.trim().toLowerCase();
+    const bytes = Buffer.from(await file.arrayBuffer());
+    if (!matchesResumeSignature(bytes, mimeType, file.name)) {
       return NextResponse.json(
-        { error: 'Only PDF or Word (.doc/.docx) resume files are allowed.' },
+        { error: 'Only valid PDF or DOCX resume files with matching MIME type and signature are allowed.' },
         { status: 400 }
       );
     }
 
     const safeOriginal = path.basename(file.name).replace(/[^a-zA-Z0-9._-]/g, '_');
     const fileName = `${Date.now()}-${safeOriginal}`;
-    const uploadDir = path.join(process.cwd(), 'uploads', 'resumes');
-    await mkdir(uploadDir, { recursive: true });
-    const storagePath = path.join(uploadDir, fileName);
-
-    const bytes = Buffer.from(await file.arrayBuffer());
-    await writeFile(storagePath, bytes);
+    const blob = await put(`resumes/${fileName}`, bytes, {
+      access: 'public',
+      contentType: mimeType,
+      addRandomSuffix: true,
+    });
+    uploadedBlobUrl = blob.url;
 
     const title =
       typeof titleInput === 'string' && titleInput.trim()
@@ -101,9 +114,9 @@ export async function POST(request: Request) {
     const mediaRes = await client.query<{ id: number }>(
       `INSERT INTO media_assets (
         file_name, original_name, file_url, storage_path, file_type, mime_type, file_size, uploaded_by
-      ) VALUES ($1, $2, '/api/resume', $3, 'resume', $4, $5, $6)
+      ) VALUES ($1, $2, $3, $4, 'resume', $5, $6, $7)
       RETURNING id`,
-      [fileName, safeOriginal, storagePath, mimeType, file.size, auth.session.userId]
+      [fileName, safeOriginal, blob.url, blob.pathname, mimeType, file.size, auth.session.userId]
     );
 
     const mediaId = Number(mediaRes.rows[0].id);
@@ -125,7 +138,12 @@ export async function POST(request: Request) {
       { status: 201 }
     );
   } catch (error) {
-    await client.query('ROLLBACK');
+    await client.query('ROLLBACK').catch(() => undefined);
+    if (uploadedBlobUrl) {
+      await del(uploadedBlobUrl).catch((err) => {
+        console.error('Failed to clean up uploaded resume blob after error:', err);
+      });
+    }
     return NextResponse.json(
       { error: error instanceof Error ? error.message : 'Failed to upload resume.' },
       { status: 500 }

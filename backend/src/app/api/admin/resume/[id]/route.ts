@@ -1,4 +1,4 @@
-import { unlink } from 'node:fs/promises';
+import { del } from '@vercel/blob';
 import { NextResponse } from 'next/server';
 import { requireAdminApi } from '@/lib/auth-server';
 import { ensureSchema, pool } from '@/lib/db';
@@ -53,8 +53,8 @@ export async function DELETE(
     }
 
     await client.query('BEGIN');
-    const res = await client.query<{ media_id: number; storage_path: string }>(
-      `SELECT rv.media_id, ma.storage_path
+    const res = await client.query<{ media_id: number; file_url: string }>(
+      `SELECT rv.media_id, ma.file_url
        FROM resume_versions rv
        JOIN media_assets ma ON ma.id = rv.media_id
        WHERE rv.id = $1`,
@@ -71,8 +71,10 @@ export async function DELETE(
     await client.query('DELETE FROM media_assets WHERE id = $1', [row.media_id]);
     await client.query('COMMIT');
 
-    if (row.storage_path) {
-      await unlink(row.storage_path).catch(() => undefined);
+    if (row.file_url && row.file_url.startsWith('https://')) {
+      await del(row.file_url).catch((err) => {
+        console.error('Failed to delete resume blob after DB commit:', err);
+      });
     }
 
     return NextResponse.json({ ok: true });
