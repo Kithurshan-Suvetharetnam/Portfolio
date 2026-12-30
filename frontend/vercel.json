@@ -1,12 +1,9 @@
 {
   "rewrites": [
-    {
-      "source": "/api/:path*",
-      "destination": "https://portfolio-backend-kithurshan.vercel.app/api/:path*"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/admin", "destination": "https://kithurshan-admin.vercel.app/admin" },
+    { "source": "/admin/:path*", "destination": "https://kithurshan-admin.vercel.app/admin/:path*" },
+    { "source": "/api/:path*", "destination": "https://kithurshan-admin.vercel.app/api/:path*" },
+    { "source": "/_next/:path*", "destination": "https://kithurshan-admin.vercel.app/_next/:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
